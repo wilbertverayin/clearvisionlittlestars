@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Figtree, Fredoka } from 'next/font/google';
 import 'lenis/dist/lenis.css';
 import './globals.css';
-import { Toaster } from '@/components/ui/toaster';
 import { Providers } from '@/components/site/providers';
 
 const fredoka = Fredoka({ subsets: ['latin'], variable: '--font-fredoka', display: 'swap' });
@@ -28,7 +27,6 @@ export default function RootLayout({
     <html lang="en" className={`${fredoka.variable} ${figtree.variable}`}>
       <body className="font-body antialiased">
         <Providers>{children}</Providers>
-        <Toaster />
       </body>
     </html>
   );
