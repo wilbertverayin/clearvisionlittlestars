@@ -188,7 +188,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="md:col-span-3">
           <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-lilac-deep">Quick links</h2>
-          <ul className="mt-4 space-y-2.5">
+          <ul className="mt-2">
             {[
               ["#clinics", "Our clinics"],
               ["#parents", "For parents"],
@@ -196,7 +196,7 @@ export function Footer() {
               ["#hours", hasContact ? "Hours & contact" : "Opening hours"],
             ].map(([href, label]) => (
               <li key={label}>
-                <a href={href} className="font-semibold underline-offset-4 hover:underline">
+                <a href={href} className="inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">
                   {label}
                 </a>
               </li>
@@ -222,9 +222,9 @@ export function Footer() {
         <span className="text-outline-ink">Little&nbsp;Stars</span>
       </motion.p>
 
-      <div className="container mt-10 flex flex-col gap-3 border-t-2 border-dashed border-ink/20 pt-8 text-sm text-ink/75 md:flex-row md:justify-between">
+      <div className="container mt-10 flex flex-col gap-3 border-t-2 border-dashed border-ink/20 pt-8 text-sm text-ink/75 md:flex-row md:items-center md:justify-between">
         <p>&copy; {year} ClearVision Eye Clinic &amp; Little Stars Pediatric Clinic. All rights reserved.</p>
-        <a href="#top" className="font-semibold hover:underline">
+        <a href="#top" className="inline-flex min-h-11 items-center self-start font-semibold hover:underline md:self-auto">
           Back to top
         </a>
       </div>

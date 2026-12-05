@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { Menu, Phone } from "lucide-react";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -9,20 +9,39 @@ import { Monogram } from "./glyphs";
 import { Magnetic } from "./motion-primitives";
 import { cn } from "@/lib/utils";
 
+const ctaLabel = bookingOpen ? "Book a visit" : "Opening hours";
+
+// The call-to-action already points at #visit; only list it as a nav link when the
+// CTA says something different ("Book a visit"), so the header never shows the same label twice.
 const links = [
   { href: "#clinics", label: "Clinics" },
   { href: "#parents", label: "For parents" },
   { href: "#about", label: "About" },
-  { href: "#visit", label: hasContact ? "Hours & contact" : "Opening hours" },
+  ...(bookingOpen ? [{ href: "#visit", label: hasContact ? "Hours & contact" : "Opening hours" }] : []),
 ];
-
-const ctaLabel = bookingOpen ? "Book a visit" : "Opening hours";
 
 export function Header() {
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  const [atVisit, setAtVisit] = useState(false);
+
+  // Hide the mobile bottom bar once the hours/contact section or footer is on screen:
+  // it only links there, and it would cover the footer links.
+  useEffect(() => {
+    const targets = [document.getElementById("visit"), document.querySelector("footer")].filter(
+      (el): el is HTMLElement => Boolean(el),
+    );
+    const seen = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target)));
+      setAtVisit(seen.size > 0);
+    });
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+  const showBar = pastHero && !atVisit;
 
   useMotionValueEvent(scrollY, "change", (y) => {
     setScrolled(y > 24);
@@ -49,7 +68,7 @@ export function Header() {
             scrolled ? "border-ink bg-white/95 sticker" : "border-transparent bg-transparent",
           )}
         >
-          <a href="#top" className="flex items-center gap-3" aria-label="ClearVision and Little Stars, back to top">
+          <a href="#top" className="flex min-h-11 items-center gap-3">
             <Monogram className="h-10 w-10" />
             <span className="font-display text-base font-semibold leading-[1.05]">
               ClearVision
@@ -122,18 +141,18 @@ export function Header() {
 
       <motion.div
         initial={false}
-        animate={{ y: pastHero ? 0 : 120, opacity: pastHero ? 1 : 0 }}
+        animate={{ y: showBar ? 0 : 120, opacity: showBar ? 1 : 0 }}
         transition={{ type: "spring", stiffness: 260, damping: 22 }}
         className={cn(
           "fixed inset-x-3 bottom-3 z-40 grid gap-2 rounded-full border-2 border-ink bg-white p-1.5 sticker lg:hidden",
           phoneHref && "grid-cols-[auto_1fr]",
         )}
-        aria-hidden={!pastHero}
+        aria-hidden={!showBar}
       >
         {phoneHref && (
           <a
             href={phoneHref}
-            tabIndex={pastHero ? 0 : -1}
+            tabIndex={showBar ? 0 : -1}
             className="flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-ink"
           >
             <Phone className="h-4 w-4" /> Call
@@ -141,7 +160,7 @@ export function Header() {
         )}
         <a
           href="#visit"
-          tabIndex={pastHero ? 0 : -1}
+          tabIndex={showBar ? 0 : -1}
           className="rounded-full border-2 border-ink bg-coral py-3 text-center text-sm font-bold text-ink"
         >
           {ctaLabel}
