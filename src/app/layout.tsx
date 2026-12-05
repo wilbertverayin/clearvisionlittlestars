@@ -1,10 +1,22 @@
-import type {Metadata} from 'next';
+import type { Metadata, Viewport } from 'next';
+import { Figtree, Fredoka } from 'next/font/google';
+import 'lenis/dist/lenis.css';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { Providers } from '@/components/site/providers';
+
+const fredoka = Fredoka({ subsets: ['latin'], variable: '--font-fredoka', display: 'swap' });
+const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'My Digital Page',
-  description: 'A personal resume and portfolio page.',
+  title: 'ClearVision Eye Clinic & Little Stars Pediatric Clinic',
+  description:
+    'Eye care and pediatric care under one roof. From routine eye exams and vision correction to newborn check-ups and immunizations.',
+  robots: { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#FFF7EC',
 };
 
 export default function RootLayout({
@@ -13,14 +25,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Belleza&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={`${fredoka.variable} ${figtree.variable}`}>
       <body className="font-body antialiased">
-        {children}
+        <Providers>{children}</Providers>
         <Toaster />
       </body>
     </html>

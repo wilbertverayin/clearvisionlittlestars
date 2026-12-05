@@ -2,6 +2,9 @@ import type {Config} from 'tailwindcss';
 
 export default {
   darkMode: ['class'],
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -17,11 +20,18 @@ export default {
     },
     extend: {
       fontFamily: {
-        headline: ['Belleza', 'sans-serif'],
-        body: ['Alegreya', 'serif'],
-        code: ['monospace'],
+        display: ['var(--font-fredoka)', 'ui-rounded', 'system-ui', 'sans-serif'],
+        body: ['var(--font-figtree)', 'system-ui', 'sans-serif'],
       },
       colors: {
+        cream: { DEFAULT: '#FFF7EC', deep: '#FBEBD5' },
+        ink: { DEFAULT: '#23264A', soft: '#4A4E73' },
+        pink: { DEFAULT: '#FFD6E0', deep: '#B02A55' },
+        coral: '#FF8FA3',
+        mint: { DEFAULT: '#CDEFDF', deep: '#13684A' },
+        butter: { DEFAULT: '#FFE9A8', deep: '#875F00' },
+        sky: { DEFAULT: '#D3E9FF', deep: '#1B5A96' },
+        lilac: { DEFAULT: '#E6DEFF', deep: '#5A42A5' },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -55,13 +65,6 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        chart: {
-          '1': 'hsl(var(--chart-1))',
-          '2': 'hsl(var(--chart-2))',
-          '3': 'hsl(var(--chart-3))',
-          '4': 'hsl(var(--chart-4))',
-          '5': 'hsl(var(--chart-5))',
-        },
         sidebar: {
           DEFAULT: 'hsl(var(--sidebar-background))',
           foreground: 'hsl(var(--sidebar-foreground))',
@@ -72,6 +75,9 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+      },
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       borderRadius: {
         lg: 'var(--radius)',
