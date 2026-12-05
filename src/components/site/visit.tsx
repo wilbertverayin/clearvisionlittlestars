@@ -178,7 +178,7 @@ export function Footer() {
   const services = [...clinics.eye.services, ...clinics.kids.services];
 
   return (
-    <footer ref={ref} className="relative overflow-hidden border-t-2 border-ink bg-lilac pb-28 pt-20 text-ink md:pb-10 md:pt-24">
+    <footer ref={ref} className="relative overflow-hidden border-t-2 border-ink bg-lilac pb-10 pt-20 text-ink md:pt-24">
       <div className="container grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="max-w-sm text-ink/80">
