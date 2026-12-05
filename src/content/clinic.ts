@@ -1,5 +1,10 @@
 export type ClinicId = "eye" | "kids";
 
+export const siteUrl = "https://clearvisionlittlestars.visibleclinic.com";
+export const siteName = "ClearVision Eye Clinic & Little Stars Pediatric Clinic";
+export const siteDescription =
+  "Eye care and pediatric care under one roof. From routine eye exams and vision correction to newborn check-ups and immunizations.";
+
 export type Service = { title: string; description: string };
 
 export type HoursRow = { days: string; time: string };
