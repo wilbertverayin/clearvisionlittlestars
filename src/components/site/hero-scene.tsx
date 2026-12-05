@@ -304,7 +304,7 @@ export default function HeroScene({ onReady }: { onReady?: () => void }) {
         dpr={mobile ? [1, 1.5] : [1, 1.75]}
         frameloop={visible ? "always" : "never"}
         camera={{ position: [0, 0, 8], fov: 40 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: true, alpha: true, powerPreference: mobile ? "low-power" : "high-performance" }}
         onCreated={() => onReady?.()}
       >
         <Scene mobile={mobile} interactive={interactive} />

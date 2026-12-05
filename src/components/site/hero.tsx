@@ -24,9 +24,19 @@ function supportsWebGL() {
   }
 }
 
+// Skip the 3D scene (and its ~250 kB of three.js) for visitors on data saver or low-memory phones.
+function prefersLite() {
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+  return (
+    Boolean(nav.connection?.saveData) ||
+    (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) ||
+    window.matchMedia("(prefers-reduced-data: reduce)").matches
+  );
+}
+
 function StaticFriends() {
   return (
-    <div className="absolute inset-x-0 top-[11%] h-[30%] md:left-[50%] md:top-[14%] md:h-[72%]">
+    <div className="absolute inset-x-0 top-[11%] h-[26%] md:left-[50%] md:top-[14%] md:h-[72%]">
       <SmileyStar color="#FFE9A8" className="absolute left-[14%] top-[6%] w-[22%] -rotate-12" />
       <HappyCloud className="absolute left-[2%] top-[58%] w-[30%]" />
       <Balloon color="#CDEFDF" className="absolute left-[70%] top-[4%] w-[13%]" />
@@ -47,7 +57,7 @@ export function Hero() {
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [sceneReady, setSceneReady] = useState(false);
 
-  useEffect(() => setWebgl(supportsWebGL()), []);
+  useEffect(() => setWebgl(!prefersLite() && supportsWebGL()), []);
 
   const showScene = webgl === true && !reduceMotion;
 
