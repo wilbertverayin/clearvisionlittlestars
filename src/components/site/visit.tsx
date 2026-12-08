@@ -1,7 +1,6 @@
 import { ArrowUpRight, Facebook, Mail, MapPin, Phone } from "lucide-react";
 import { brandFiles, contact, fullAddress, mapHref, phoneHref, siteName, tagline } from "@/content/clinic";
 import { hasPublicFile } from "@/lib/brand-files";
-import { MiniLockup } from "./brand";
 
 export function Schedule() {
   const image = hasPublicFile(brandFiles.schedule);
@@ -119,7 +118,17 @@ export function Footer() {
           {tagline.after}
         </p>
         <div className="mt-12 flex flex-col gap-6 border-t border-rule pt-8 md:flex-row md:items-center md:justify-between">
-          <MiniLockup className="origin-left scale-125" />
+          {/* Static export: next/image optimisation is off, so a plain img is the right tag. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={brandFiles.logo}
+            width={128}
+            height={128}
+            alt="ClearVision Eye Clinic and Little Stars Pediatric Clinic logo"
+            className="h-32 w-32 shrink-0 rounded-full"
+            loading="lazy"
+            decoding="async"
+          />
           <p className="text-sm text-ink-2">
             {fullAddress} · <a href={phoneHref} className="whitespace-nowrap underline-offset-4 hover:underline">{contact.phoneDisplay}</a>
           </p>

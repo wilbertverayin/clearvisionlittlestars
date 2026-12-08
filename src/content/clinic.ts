@@ -80,9 +80,10 @@ export const clinics: Clinic[] = [
   },
 ];
 
-// Files from the clinic's Facebook page (cover banner, monthly schedule).
+// Files from the clinic's Facebook page (logo, cover banner, monthly schedule).
 // The page picks them up at build time and leaves a slot out if its file is missing.
 export const brandFiles = {
+  logo: "/brand/logo.jpg",
   doctors: "/brand/doctors.jpg",
   doctorsSize: { width: 742, height: 570 },
   schedule: "/brand/schedule.jpg",
