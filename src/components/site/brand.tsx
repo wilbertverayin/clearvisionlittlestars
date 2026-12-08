@@ -1,55 +1,37 @@
-import { useId, type SVGProps } from "react";
+import { preload } from "react-dom";
 import { cn } from "@/lib/utils";
 
 /**
- * The ClearVision mark, as on the clinic's banner: a thin almond eye outline whose lids meet
- * in a point on the left and fade out to the right, around a leaf-to-sky crescent iris.
+ * The ClearVision logo (crescent, ring, "ClearVision", "Eye Clinic"), cut from the clinic's own
+ * logo file with a transparent background. Decorative: callers supply the accessible name.
  */
-export function Crescent({ className, ...props }: SVGProps<SVGSVGElement>) {
-  // Unique gradient ids: the mark appears in the header and the hero.
-  const id = useId().replace(/:/g, "");
-  const fill = `crescent-${id}`;
-  const lid = `lid-${id}`;
+export function ClearVisionMark({
+  className,
+  size = "lg",
+  priority = false,
+}: {
+  className?: string;
+  size?: "lg" | "sm";
+  priority?: boolean;
+}) {
+  const src = size === "lg" ? "/brand/clearvision-mark.webp" : "/brand/clearvision-mark-sm.webp";
+  const [width, height] = size === "lg" ? [881, 458] : [293, 152];
+  // The hero copy is the page's largest paint: ask for it from the document head.
+  if (priority) preload(src, { as: "image", fetchPriority: "high" });
   return (
-    <svg
-      viewBox="0 0 120 120"
-      overflow="visible"
+    // Static export: next/image optimisation is off, so a plain img is the right tag.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      width={width}
+      height={height}
+      alt=""
       aria-hidden="true"
-      className={className}
-      {...props}
-    >
-      <defs>
-        <linearGradient id={fill} x1="0.2" y1="0" x2="0.6" y2="1">
-          <stop offset="0" stopColor="var(--color-lime)" />
-          <stop offset="0.55" stopColor="var(--color-sky)" />
-          <stop offset="1" stopColor="var(--color-sky)" />
-        </linearGradient>
-        <linearGradient
-          id={lid}
-          x1="0"
-          y1="0"
-          x2="1"
-          y2="0"
-          gradientUnits="objectBoundingBox"
-        >
-          <stop offset="0" stopColor="var(--color-sky)" />
-          <stop offset="0.55" stopColor="var(--color-sky)" stopOpacity="0.85" />
-          <stop offset="1" stopColor="var(--color-sky)" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M138 6 Q46 -4 2 60 Q46 124 146 112"
-        fill="none"
-        stroke={`url(#${lid})`}
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M66 18 A42 42 0 0 0 66 102 A33 42 0 0 1 66 18 Z"
-        fill={`url(#${fill})`}
-      />
-    </svg>
+      className={cn("block h-auto", className)}
+      loading={priority || size === "sm" ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
+      decoding="async"
+    />
   );
 }
 
@@ -295,21 +277,13 @@ export function LittleStarsLetters({ className }: { className?: string }) {
 }
 
 /**
- * The full logo lockup as live text, in the logo's own naming and order:
+ * The full logo lockup in the logo's own naming and order (ClearVision part is the clinic's artwork):
  * ClearVision / Eye Clinic / & / LITTLE STARS / Pediatric Clinic.
  */
 export function Lockup({ className }: { className?: string }) {
   return (
     <span aria-hidden="true" className={cn("block", className)}>
-      <span className="relative block pl-[0.55em] text-[clamp(2.6rem,7.4vw,5.4rem)]">
-        <Crescent className="absolute -left-[0.32em] -top-[0.42em] h-[2.1em] w-[2.1em]" />
-        <span className="relative block font-serif font-bold leading-[1.05] tracking-[-0.01em] text-ink">
-          ClearVision
-        </span>
-        <span className="relative block text-right font-body text-[0.42em] font-medium leading-tight text-ink">
-          Eye Clinic
-        </span>
-      </span>
+      <ClearVisionMark priority className="mx-auto w-full max-w-[30rem]" />
       <span className="my-[clamp(0.6rem,1.6vw,1.1rem)] flex items-center gap-4 text-ink">
         <span className="h-px flex-1 bg-ink/50" />
         <span className="font-body text-[clamp(1.3rem,2.6vw,1.9rem)] font-medium">
@@ -342,22 +316,13 @@ function StarDot() {
   );
 }
 
-/** Small two-line lockup for the header and footer. */
+/** Compact lockup for the header: the ClearVision artwork, "&", LITTLE STARS. */
 export function MiniLockup({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2", className)}>
-      <Crescent className="h-10 w-10 shrink-0" />
-      <span className="flex flex-col leading-none">
-        <span className="font-serif text-[1.05rem] font-bold text-ink">
-          ClearVision
-        </span>
-        <span className="mt-1 flex items-baseline gap-1.5">
-          <span className="font-body text-[0.7rem] font-medium text-ink">
-            &amp;
-          </span>
-          <LittleStarsLetters className="text-[0.95rem] tracking-[0.03em]" />
-        </span>
-      </span>
+      <ClearVisionMark size="sm" className="h-11 w-auto shrink-0" />
+      <span className="font-body text-sm font-medium text-ink">&amp;</span>
+      <LittleStarsLetters className="text-[1.15rem] tracking-[0.03em]" />
     </span>
   );
 }

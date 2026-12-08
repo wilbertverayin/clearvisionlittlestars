@@ -1,7 +1,7 @@
 import { brandFiles, clinics, type Clinic } from "@/content/clinic";
 import { hasPublicFile } from "@/lib/brand-files";
 import { cn } from "@/lib/utils";
-import { Crescent, EyeMark, LittleStarsLetters, StarMark } from "./brand";
+import { ClearVisionMark, EyeMark, LittleStarsLetters, StarMark } from "./brand";
 
 function ClinicName({ clinic }: { clinic: Clinic }) {
   if (clinic.id === "kids") {
@@ -16,15 +16,9 @@ function ClinicName({ clinic }: { clinic: Clinic }) {
     );
   }
   return (
-    <span className="relative block pl-9">
-      <Crescent className="absolute -left-2 -top-3 h-[4.6rem] w-[4.6rem]" />
+    <span className="block">
       <span className="sr-only">{clinic.name}</span>
-      <span aria-hidden="true" className="relative block font-serif text-[clamp(2rem,4vw,2.6rem)] font-bold leading-tight text-ink">
-        ClearVision
-      </span>
-      <span aria-hidden="true" className="relative block font-body text-lg font-medium text-ink">
-        Eye Clinic
-      </span>
+      <ClearVisionMark className="w-[min(100%,15rem)]" />
     </span>
   );
 }
