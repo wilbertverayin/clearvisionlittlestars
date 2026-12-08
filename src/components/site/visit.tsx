@@ -130,7 +130,8 @@ export function Footer() {
             decoding="async"
           />
           <p className="text-sm text-ink-2">
-            {fullAddress} · <a href={phoneHref} className="whitespace-nowrap underline-offset-4 hover:underline">{contact.phoneDisplay}</a>
+            {fullAddress} · <a href={phoneHref} className="whitespace-nowrap underline-offset-4 hover:underline">{contact.phoneDisplay}</a> ·{" "}
+            <a href={contact.facebookUrl} className="whitespace-nowrap underline-offset-4 hover:underline">Facebook</a>
           </p>
           <p className="text-sm text-ink-2">© 2026 {siteName}</p>
         </div>
