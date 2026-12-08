@@ -1,7 +1,8 @@
 import { Header } from '@/components/site/header';
 import { Hero } from '@/components/site/hero';
 import { Doctors } from '@/components/site/doctors';
-import { Footer, Schedule, Visit } from '@/components/site/visit';
+import { Footer, Visit } from '@/components/site/visit';
+import { Schedule } from '@/components/site/schedule';
 import { clinicJsonLd } from '@/content/structured-data';
 
 export default function Home() {

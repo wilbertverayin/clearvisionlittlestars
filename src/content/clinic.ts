@@ -28,9 +28,6 @@ export const contact = {
   hours: "Monday to Saturday, 9:00 AM to 5:00 PM",
   facebookName: "ClearVision Eye Clinic and Little Stars Pediatric Clinic",
   facebookUrl: "https://www.facebook.com/profile.php?id=61578236330784",
-  // Monthly schedule post; swap with public/brand/schedule.jpg each month.
-  schedulePostUrl: "https://www.facebook.com/photo/?fbid=122195204414941211",
-  scheduleMonth: "December 2026",
 };
 
 export const phoneHref = `tel:${contact.phoneE164}`;
@@ -86,6 +83,45 @@ export const brandFiles = {
   logo: "/brand/logo.jpg",
   doctors: "/brand/doctors.jpg",
   doctorsSize: { width: 742, height: 570 },
-  schedule: "/brand/schedule.jpg",
-  scheduleSize: { width: 1440, height: 960 },
+};
+
+// Doctors' clinic days for one month, typed in from the clinic's monthly schedule post.
+// Each month: set year/month and replace `days`. A date left out (Sundays) shows as closed.
+//   both   = Eye Clinic and Pediatrics    eye = Eye Clinic only
+//   pedia  = Pediatrics only              closed = no clinic
+//   { holiday: "Name" } = holiday, no clinic
+export type ClinicDay = "both" | "eye" | "pedia" | "closed" | { holiday: string };
+
+export const schedule: { year: number; month: number; days: Record<number, ClinicDay> } = {
+  year: 2026,
+  month: 12,
+  days: {
+    1: "closed",
+    2: "closed",
+    3: "both",
+    4: "pedia",
+    5: "both",
+    7: "both",
+    8: "both",
+    9: "pedia",
+    10: "pedia",
+    11: "closed",
+    12: "eye",
+    14: "both",
+    15: "eye",
+    16: "closed",
+    17: "both",
+    18: "pedia",
+    19: "both",
+    21: "both",
+    22: "closed",
+    23: "closed",
+    24: { holiday: "Christmas Eve" },
+    25: { holiday: "Christmas Day" },
+    26: "closed",
+    28: "closed",
+    29: "closed",
+    30: { holiday: "Rizal Day" },
+    31: { holiday: "New Year's Eve" },
+  },
 };
