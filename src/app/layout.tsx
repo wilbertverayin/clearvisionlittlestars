@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName,
     title: siteName,
     description: siteDescription,
-    locale: 'en_US',
+    locale: 'en_PH',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: siteName }],
   },
   twitter: {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     images: ['/og-image.png'],
   },
   // Kept out of search results until the clinics publish their contact details and booking.
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
