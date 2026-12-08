@@ -25,6 +25,7 @@ export default {
         paper: { DEFAULT: token('color-paper'), 2: token('color-paper-2'), 3: token('color-paper-3') },
         ink: { DEFAULT: token('color-ink'), 2: token('color-ink-2') },
         rule: token('color-rule'),
+        white: token('color-white'),
         navy: { DEFAULT: token('color-navy'), 2: token('color-navy-2') },
         leaf: token('color-leaf'),
         sky: token('color-sky'),

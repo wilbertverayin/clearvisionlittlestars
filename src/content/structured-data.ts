@@ -1,4 +1,4 @@
-import { clinics, contact, siteDescription, siteName, siteUrl } from "./clinic";
+import { brandFiles, clinics, contact, siteDescription, siteName, siteUrl } from "./clinic";
 
 const specialty = { eye: "Optometric", kids: "Pediatric" } as const;
 
@@ -32,7 +32,7 @@ export function clinicJsonLd() {
     name: siteName,
     url: siteUrl,
     description: siteDescription,
-    logo: `${siteUrl}/apple-touch-icon.png`,
+    logo: `${siteUrl}${brandFiles.logo}`,
     sameAs: [contact.facebookUrl],
     ...shared,
     department: clinics.map((clinic) => ({
