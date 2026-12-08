@@ -1,11 +1,7 @@
 import { Header } from '@/components/site/header';
 import { Hero } from '@/components/site/hero';
-import { ServicesMarquee } from '@/components/site/marquee';
-import { Clinics } from '@/components/site/clinics';
-import { Parents } from '@/components/site/parents';
-import { About } from '@/components/site/about';
-import { Footer, Visit } from '@/components/site/visit';
-import { Cursor } from '@/components/site/cursor';
+import { Doctors } from '@/components/site/doctors';
+import { Footer, Schedule, Visit } from '@/components/site/visit';
 import { clinicJsonLd } from '@/content/structured-data';
 
 export default function Home() {
@@ -18,14 +14,11 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <ServicesMarquee />
-        <Clinics />
-        <Parents />
-        <About />
+        <Doctors />
+        <Schedule />
         <Visit />
       </main>
       <Footer />
-      <Cursor />
     </>
   );
 }

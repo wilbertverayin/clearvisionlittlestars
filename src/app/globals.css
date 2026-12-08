@@ -1,29 +1,60 @@
+/* Hallmark · genre: playful · macrostructure: Duet (two clinics, one page) · theme: custom (brand-anchored)
+ * vibe: "watercolor nursery meets clean eye clinic" · paper oklch(99.2% 0.004 230) · ink oklch(36% 0.035 212) slate-teal
+ * accent: navy pill oklch(32% 0.075 258) + logo letter palette (logotype only)
+ * display: Libre Baskerville (ClearVision) + Bebas Neue (LITTLE STARS) + Caveat (Pediatric Clinic) · body: Figtree
+ * four faces on purpose: the logo itself uses four; Bebas Neue appears only in the logotype, Caveat in the logotype and the clinic tagline (as on the banner)
+ * axes: light / roman-serif / cool · enrichment: Tier B hand-built SVG (crescent, moon, star) · nav: N1b · footer: Ft5
+ * Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4
+ */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 35 100% 96%;
-    --foreground: 236 36% 21%;
-    --card: 0 0% 100%;
-    --card-foreground: 236 36% 21%;
-    --popover: 35 100% 96%;
-    --popover-foreground: 236 36% 21%;
-    --primary: 236 36% 21%;
-    --primary-foreground: 35 100% 96%;
-    --secondary: 34 87% 91%;
-    --secondary-foreground: 236 36% 21%;
-    --muted: 34 87% 91%;
-    --muted-foreground: 234 21% 37%;
-    --accent: 349 100% 78%;
-    --accent-foreground: 236 36% 21%;
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 236 20% 84%;
-    --input: 236 20% 84%;
-    --ring: 236 36% 21%;
-    --radius: 1.25rem;
+    /* Surfaces and text, from the logo's white disc and slate-teal "ClearVision" */
+    --color-paper: oklch(99.2% 0.004 230);
+    --color-paper-2: oklch(97.2% 0.016 240);
+    --color-paper-3: oklch(96.5% 0.03 85);
+    --color-ink: oklch(36% 0.035 212);
+    --color-ink-2: oklch(46% 0.03 215);
+    --color-rule: oklch(88% 0.015 225);
+
+    /* Banner pills and subtitles */
+    --color-navy: oklch(32% 0.075 258);
+    --color-navy-2: oklch(40% 0.09 258);
+    --color-leaf: oklch(48% 0.11 155);
+
+    /* Crescent and watercolor art */
+    --color-sky: oklch(70% 0.1 250);
+    --color-lime: oklch(74% 0.16 135);
+    --color-sun: oklch(86% 0.11 82);
+    --color-sun-2: oklch(76% 0.13 68);
+    --color-cloud: oklch(95% 0.02 240);
+    --color-blush: oklch(88% 0.05 10);
+    --wash-sky: oklch(93% 0.035 240 / 0.7);
+    --wash-rose: oklch(94% 0.04 15 / 0.6);
+    --wash-sun: oklch(95% 0.05 85 / 0.7);
+
+    /* LITTLE STARS letter colours (logotype only) */
+    --ls-red: oklch(60% 0.19 30);
+    --ls-yellow: oklch(80% 0.15 82);
+    --ls-pink: oklch(80% 0.08 8);
+    --ls-teal: oklch(55% 0.08 195);
+    --ls-periwinkle: oklch(74% 0.06 265);
+    --ls-green: oklch(56% 0.13 150);
+    --ls-black: oklch(27% 0.01 260);
+    --ls-blue: oklch(47% 0.13 258);
+    --ls-orange: oklch(64% 0.18 38);
+    --ls-shadow: oklch(80% 0.01 250);
+
+    --color-focus: oklch(47% 0.13 258);
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --radius-card: 1.75rem;
+
+    /* shadcn names kept for the border utility */
+    --border: 225 20% 88%;
   }
 }
 
@@ -31,48 +62,60 @@
   * {
     @apply border-border;
   }
+  html,
+  body {
+    overflow-x: clip;
+  }
   html {
     -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-background text-foreground;
+    background: var(--color-paper);
+    color: var(--color-ink);
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: #ffd6e0;
-    color: #23264a;
+    background: var(--color-sun);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 3px solid #23264a;
+    outline: 3px solid var(--color-focus);
     outline-offset: 3px;
   }
 }
 
-@layer utilities {
-  .text-outline-ink {
-    color: transparent;
-    -webkit-text-stroke: 2px #23264a;
+@layer components {
+  /* The logo's rainbow ring: sky, rose, sun, leaf */
+  .rainbow-ring {
+    background:
+      linear-gradient(var(--color-paper), var(--color-paper)) padding-box,
+      conic-gradient(from 200deg, var(--color-sky), var(--color-blush), var(--color-sun-2), var(--color-lime), var(--color-sky)) border-box;
+    border: 3px solid transparent;
   }
-  .sticker {
-    box-shadow: 0 2px 0 #23264a, 0 8px 18px -10px rgba(35, 38, 74, 0.45);
+  /* Soft watercolor washes behind sections; no blur filters, just layered radial tints */
+  .wash {
+    background:
+      radial-gradient(60% 50% at 12% 18%, var(--wash-sky), transparent 70%),
+      radial-gradient(45% 40% at 88% 12%, var(--wash-rose), transparent 70%),
+      radial-gradient(50% 45% at 80% 92%, var(--wash-sun), transparent 70%),
+      var(--color-paper);
   }
-  .clay {
-    box-shadow:
-      inset 0 -6px 0 rgba(35, 38, 74, 0.06),
-      0 18px 40px -28px rgba(35, 38, 74, 0.45);
+  .letters-shadow {
+    text-shadow: 0.045em 0.045em 0 var(--ls-shadow);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .scroll-lit span {
-    opacity: 1 !important;
   }
 }
