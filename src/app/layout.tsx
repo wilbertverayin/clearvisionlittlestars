@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Figtree, Fredoka } from 'next/font/google';
-import 'lenis/dist/lenis.css';
+import { Bebas_Neue, Caveat, Figtree, Libre_Baskerville } from 'next/font/google';
 import './globals.css';
-import { Providers } from '@/components/site/providers';
 import { siteDescription, siteName, siteUrl } from '@/content/clinic';
 
-const fredoka = Fredoka({ subsets: ['latin'], variable: '--font-fredoka', display: 'swap' });
-const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' });
+// Faces chosen to match the logo: ClearVision (bookish serif), Eye Clinic (geometric sans),
+// LITTLE STARS (tall condensed caps), Pediatric Clinic (handwritten script).
+const serif = Libre_Baskerville({ subsets: ['latin'], weight: ['700'], variable: '--font-serif', display: 'swap' });
+const body = Figtree({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+const letters = Bebas_Neue({ subsets: ['latin'], weight: ['400'], variable: '--font-letters', display: 'swap' });
+const script = Caveat({ subsets: ['latin'], weight: ['500'], variable: '--font-script', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,12 +32,11 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: ['/og-image.png'],
   },
-  // Kept out of search results until the clinics publish their contact details and booking.
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#FFF7EC',
+  themeColor: '#FCFDFE',
 };
 
 export default function RootLayout({
@@ -44,9 +45,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fredoka.variable} ${figtree.variable}`}>
+    <html lang="en-PH" className={`${serif.variable} ${body.variable} ${letters.variable} ${script.variable}`}>
       <body className="font-body antialiased">
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   );

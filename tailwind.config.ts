@@ -1,114 +1,56 @@
-import type {Config} from 'tailwindcss';
+import type { Config } from 'tailwindcss';
+
+// Every colour points at a token in src/app/globals.css; no raw values here.
+const token = (name: string) => `var(--${name})`;
 
 export default {
-  darkMode: ['class'],
   future: {
     hoverOnlyWhenSupported: true,
   },
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/components/**/*.{ts,tsx}', './src/app/**/*.{ts,tsx}'],
   theme: {
     container: {
       center: true,
-      padding: '2rem',
-      screens: {
-        '2xl': '1400px',
-      },
+      padding: { DEFAULT: '1.25rem', sm: '2rem' },
+      screens: { '2xl': '1240px' },
     },
     extend: {
       fontFamily: {
-        display: ['var(--font-fredoka)', 'ui-rounded', 'system-ui', 'sans-serif'],
-        body: ['var(--font-figtree)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        letters: ['var(--font-letters)', 'Impact', 'sans-serif'],
+        script: ['var(--font-script)', 'cursive'],
       },
       colors: {
-        cream: { DEFAULT: '#FFF7EC', deep: '#FBEBD5' },
-        ink: { DEFAULT: '#23264A', soft: '#4A4E73' },
-        pink: { DEFAULT: '#FFD6E0', deep: '#B02A55' },
-        coral: '#FF8FA3',
-        mint: { DEFAULT: '#CDEFDF', deep: '#13684A' },
-        butter: { DEFAULT: '#FFE9A8', deep: '#875F00' },
-        sky: { DEFAULT: '#D3E9FF', deep: '#1B5A96' },
-        lilac: { DEFAULT: '#E6DEFF', deep: '#5A42A5' },
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
-        },
-        popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
-        },
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
-        },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
-        },
-        destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
+        paper: { DEFAULT: token('color-paper'), 2: token('color-paper-2'), 3: token('color-paper-3') },
+        ink: { DEFAULT: token('color-ink'), 2: token('color-ink-2') },
+        rule: token('color-rule'),
+        navy: { DEFAULT: token('color-navy'), 2: token('color-navy-2') },
+        leaf: token('color-leaf'),
+        sky: token('color-sky'),
+        lime: token('color-lime'),
+        sun: { DEFAULT: token('color-sun'), 2: token('color-sun-2') },
+        cloud: token('color-cloud'),
+        blush: token('color-blush'),
+        ls: {
+          red: token('ls-red'),
+          yellow: token('ls-yellow'),
+          pink: token('ls-pink'),
+          teal: token('ls-teal'),
+          periwinkle: token('ls-periwinkle'),
+          green: token('ls-green'),
+          black: token('ls-black'),
+          blue: token('ls-blue'),
+          orange: token('ls-orange'),
         },
         border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        sidebar: {
-          DEFAULT: 'hsl(var(--sidebar-background))',
-          foreground: 'hsl(var(--sidebar-foreground))',
-          primary: 'hsl(var(--sidebar-primary))',
-          'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-          accent: 'hsl(var(--sidebar-accent))',
-          'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-          border: 'hsl(var(--sidebar-border))',
-          ring: 'hsl(var(--sidebar-ring))',
-        },
-      },
-      transitionTimingFunction: {
-        'out-expo': 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-        '2xl': 'calc(var(--radius) + 4px)',
-        '3xl': 'calc(var(--radius) + 12px)',
+        card: token('radius-card'),
       },
-      keyframes: {
-        'accordion-down': {
-          from: {
-            height: '0',
-          },
-          to: {
-            height: 'var(--radix-accordion-content-height)',
-          },
-        },
-        'accordion-up': {
-          from: {
-            height: 'var(--radix-accordion-content-height)',
-          },
-          to: {
-            height: '0',
-          },
-        },
-      },
-      animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
+      transitionTimingFunction: {
+        out: token('ease-out'),
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
 } satisfies Config;
