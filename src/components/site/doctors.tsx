@@ -1,4 +1,4 @@
-import { brandFiles, clinics, siteName, type Clinic } from "@/content/clinic";
+import { brandFiles, clinics, type Clinic } from "@/content/clinic";
 import { hasPublicFile } from "@/lib/brand-files";
 import { cn } from "@/lib/utils";
 import { Crescent, EyeMark, LittleStarsLetters, StarMark } from "./brand";
@@ -69,26 +69,31 @@ export function Doctors() {
   return (
     <section id="doctors" aria-labelledby="doctors-title" className="py-20 md:py-28">
       <div className="container">
-        <h2 id="doctors-title" className="max-w-[20ch] font-serif text-[clamp(2rem,4.6vw,3.3rem)] font-bold leading-[1.1] text-ink">
-          Meet the doctors
-        </h2>
-        <p className="mt-4 max-w-[46ch] text-lg text-ink-2">
-          A board certified pediatrician and a board certified eye specialist, seeing patients in the same clinic.
-        </p>
-
-        {photo && (
-          <figure className="mt-12 overflow-hidden rounded-card border border-rule">
-            {/* Static export: next/image optimisation is off, so a plain img is the right tag. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={brandFiles.doctors}
-              alt={`${clinics.map((c) => `${c.doctor}, ${c.credential}`).join(" and ")} of ${siteName}`}
-              className="aspect-[16/9] w-full object-cover object-top md:aspect-[21/9]"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        )}
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="min-w-0">
+            <h2 id="doctors-title" className="font-serif text-[clamp(2rem,4.6vw,3.3rem)] font-bold leading-[1.1] text-ink">
+              Meet the doctors
+            </h2>
+            <p className="mt-4 max-w-[46ch] text-lg text-ink-2">
+              A board certified pediatrician and a board certified eye specialist, seeing patients in the same clinic.
+            </p>
+          </div>
+          {photo && (
+            <figure className="rainbow-ring min-w-0 overflow-hidden rounded-card">
+              {/* Static export: next/image optimisation is off, so a plain img is the right tag. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={brandFiles.doctors}
+                width={brandFiles.doctorsSize.width}
+                height={brandFiles.doctorsSize.height}
+                alt={`${clinics.map((c) => `${c.doctor}, ${c.credential}`).join(" and ")}, in white coats`}
+                className="h-auto w-full rounded-[calc(var(--radius-card)-3px)]"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          )}
+        </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {clinics.map((c) => (

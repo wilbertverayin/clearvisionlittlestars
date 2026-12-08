@@ -1,4 +1,4 @@
-import { ArrowUpRight, Facebook, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Facebook, Mail, MapPin, Phone } from "lucide-react";
 import { brandFiles, contact, fullAddress, mapHref, phoneHref, siteName, tagline } from "@/content/clinic";
 import { hasPublicFile } from "@/lib/brand-files";
 import { MiniLockup } from "./brand";
@@ -12,7 +12,11 @@ export function Schedule() {
           Clinic schedule
         </h2>
         <p className="mt-4 max-w-[46ch] text-lg text-ink-2">
-          Schedules can change on holidays. Call {contact.phoneDisplay} to confirm before you come in.
+          Clinic hours are {contact.hours}. Each doctor has set clinic days; check the calendar, or call{" "}
+          <a href={phoneHref} className="whitespace-nowrap font-semibold text-navy underline-offset-4 hover:underline">
+            {contact.phoneDisplay}
+          </a>{" "}
+          to confirm.
         </p>
 
         {image ? (
@@ -22,13 +26,21 @@ export function Schedule() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={brandFiles.schedule}
-                alt={`Clinic schedule of ${siteName}`}
+                width={brandFiles.scheduleSize.width}
+                height={brandFiles.scheduleSize.height}
+                alt={`Doctors' clinic schedule for ${contact.scheduleMonth}: ophthalmology and pediatrics clinic days, ${contact.hours}`}
                 className="w-full transition-transform duration-500 ease-out group-hover:scale-[1.01]"
                 loading="lazy"
                 decoding="async"
               />
             </a>
-            <figcaption className="mt-3 text-sm text-ink-2">Tap the schedule to open it full size.</figcaption>
+            <figcaption className="mt-3 text-sm text-ink-2">
+              {contact.scheduleMonth} schedule. Tap it to open full size; new schedules are posted on our{" "}
+              <a href={contact.facebookUrl} className="font-semibold text-navy underline-offset-4 hover:underline">
+                Facebook page
+              </a>
+              .
+            </figcaption>
           </figure>
         ) : (
           <div className="mt-12 flex flex-col gap-5 rounded-card border border-rule bg-paper p-7 md:flex-row md:items-center md:justify-between md:p-10">
@@ -57,6 +69,7 @@ export function Visit() {
       action: "Open in Maps",
     },
     { icon: Phone, label: "Call or text", value: contact.phoneDisplay, href: phoneHref, action: "Call now" },
+    { icon: Mail, label: "Email", value: contact.email, href: `mailto:${contact.email}`, action: "Send an email" },
     {
       icon: Facebook,
       label: "Facebook",
@@ -71,7 +84,7 @@ export function Visit() {
         <h2 id="visit-title" className="font-serif text-[clamp(2rem,4.6vw,3.3rem)] font-bold leading-[1.1] text-ink">
           Visit or call
         </h2>
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-card border border-rule bg-rule md:grid-cols-3">
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-card border border-rule bg-rule md:grid-cols-2">
           {items.map(({ icon: Icon, label, value, href, action }) => (
             <li key={label} className="flex min-w-0 flex-col gap-3 bg-paper p-7 md:p-9">
               <Icon className="h-6 w-6 text-navy" aria-hidden="true" />
@@ -106,7 +119,7 @@ export function Footer() {
           {tagline.after}
         </p>
         <div className="mt-12 flex flex-col gap-6 border-t border-rule pt-8 md:flex-row md:items-center md:justify-between">
-          <MiniLockup />
+          <MiniLockup className="origin-left scale-125" />
           <p className="text-sm text-ink-2">
             {fullAddress} · <a href={phoneHref} className="whitespace-nowrap underline-offset-4 hover:underline">{contact.phoneDisplay}</a>
           </p>

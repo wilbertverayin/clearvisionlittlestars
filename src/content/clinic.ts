@@ -19,20 +19,23 @@ export const tagline = {
 export const contact = {
   phoneDisplay: "0918 774 0393",
   phoneE164: "+639187740393",
-  address: "RM 213, Plaza Medica Bldg.",
-  // City or barangay for the address line and the map search; not given yet.
-  locality: "",
+  email: "littlestars052025@gmail.com",
+  address: "Rm 213, Plaza Medica Bldg.",
+  locality: "Panganiban Drive, Brgy. Triangulo, Naga City 4400",
+  // Google Maps place for Plaza Medica Building, from the clinic.
+  mapUrl:
+    "https://www.google.com/maps/place/J5FR%2B27V+Plaza+Medica+Building,+Panganiban+Dr,+Naga+City,+Camarines+Sur/@13.6226887,123.1907136,17z/data=!3m1!4b1!4m6!3m5!1s0x33a18cb6232641df:0x8e197cd255764480!8m2!3d13.6226887!4d123.1907136!16s%2Fg%2F11gk111fx0",
+  hours: "Monday to Saturday, 9:00 AM to 5:00 PM",
   facebookName: "ClearVision Eye Clinic and Little Stars Pediatric Clinic",
-  // The Facebook page URL; not given yet. The schedule post below is public.
-  facebookUrl: "",
-  schedulePostUrl: "https://www.facebook.com/photo/?fbid=122192393174941211",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61578236330784",
+  // Monthly schedule post; swap with public/brand/schedule.jpg each month.
+  schedulePostUrl: "https://www.facebook.com/photo/?fbid=122195204414941211",
+  scheduleMonth: "December 2026",
 };
 
 export const phoneHref = `tel:${contact.phoneE164}`;
 export const fullAddress = [contact.address, contact.locality].filter(Boolean).join(", ");
-export const mapHref = contact.locality
-  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Plaza Medica Bldg ${contact.locality}`)}`
-  : null;
+export const mapHref = contact.mapUrl;
 
 export type ClinicId = "kids" | "eye";
 
@@ -77,10 +80,11 @@ export const clinics: Clinic[] = [
   },
 ];
 
-// Files the clinic supplies. Drop them in public/brand/ and the page picks them up
-// at build time; until then each slot is left out.
+// Files from the clinic's Facebook page (cover banner, monthly schedule).
+// The page picks them up at build time and leaves a slot out if its file is missing.
 export const brandFiles = {
-  logo: "/brand/logo.png",
   doctors: "/brand/doctors.jpg",
+  doctorsSize: { width: 742, height: 570 },
   schedule: "/brand/schedule.jpg",
+  scheduleSize: { width: 1440, height: 960 },
 };
